@@ -13,8 +13,8 @@ except Exception:
     print('')
 " 2>/dev/null)
 
-# .env または .env.xxx にマッチする場合にブロック
-if echo "$file_path" | grep -qE '(^|/)\.env(\.[^/]*)?$'; then
+# .env のみブロック（.env.example 等のサンプルファイルは許可）
+if echo "$file_path" | grep -qE '(^|/)\.env$'; then
     echo "🚫 ブロック: .env ファイルの編集は禁止されています。" >&2
     echo "   対象ファイル: $file_path" >&2
     echo "   シークレットの変更はターミナルで手動で行ってください。" >&2

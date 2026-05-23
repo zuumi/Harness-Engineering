@@ -32,6 +32,15 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/auto-format.sh\""
           }
         ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/auto-commit-on-steering.sh\""
+          }
+        ]
       }
     ]
   }
